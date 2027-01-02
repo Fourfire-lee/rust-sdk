@@ -183,6 +183,12 @@ pub(crate) fn validate_request_meta<S: Service<RoleServer>>(
 /// Every missing capability in the requests is collected into a single
 /// `ClientCapabilities` value so the client learns all of them at once instead
 /// of one failed call at a time.
+///
+/// `notifications/tasks` (`TaskStatusNotificationParams` / `DetailedTask`)
+/// can also carry `inputRequests`, but the server has no typed send path for
+/// it yet (the notification is only received on the client side), so it is
+/// not checked here. When a server-side typed send path is added, route it
+/// through this check as well.
 fn reject_undeclared_input_requests(
     requests: Option<&InputRequests>,
     client_capabilities: Option<&ClientCapabilities>,
